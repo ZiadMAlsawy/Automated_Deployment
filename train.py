@@ -9,9 +9,9 @@ import pandas as pd
 mlflow.set_experiment("knn_validation")
 with mlflow.start_run() as run:
     run_id = run.info.run_id
-    # data = load_breast_cancer()
-    data = pd.read_csv("Dataset/train.csv")
-    X, y = data.drop("price_range", axis=1), data["price_range"]
+    data = load_breast_cancer()
+    # data = pd.read_csv("Dataset/train.csv")
+    X, y = data.data, data.target
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
     scaler = StandardScaler()
@@ -26,7 +26,7 @@ with mlflow.start_run() as run:
     print(f"Accuracy: {accuracy:.4f}")
     
     mlflow.log_param("model", "KNN")
-    mlflow.log_param("n_neighbors", 5)
+    mlflow.log_param("n_neighbors", 20)
     mlflow.log_metric("accuracy", accuracy)
     mlflow.sklearn.log_model(knn, "model")
     with open("model_info.txt", "w") as file:

@@ -1,0 +1,23 @@
+artifact_path: mlflow-artifacts:/1/models/m-a67b086a48cc46feb197aebf0d3763a0/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.10.20
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.7.2
+    skops_trusted_types: null
+mlflow_version: 3.10.1
+model_id: m-a67b086a48cc46feb197aebf0d3763a0
+model_size_bytes: 269493
+model_uuid: m-a67b086a48cc46feb197aebf0d3763a0
+prompts: null
+run_id: 05df5761d0b3463c98f7ae42d7f18179
+utc_time_created: '2026-03-18 13:03:49.455781'
