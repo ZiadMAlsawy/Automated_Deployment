@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/zyada/Desktop/ZC/Spring 2026/DSAI 406/Assignments/5/mlruns/1/models/m-cc7e394bb8054aeb8b2bd48c77a01133/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.9
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.8.0
+    skops_trusted_types: null
+mlflow_version: 3.10.1
+model_id: m-cc7e394bb8054aeb8b2bd48c77a01133
+model_size_bytes: 113517
+model_uuid: m-cc7e394bb8054aeb8b2bd48c77a01133
+prompts: null
+run_id: b910b23fea02464ea071226b4f54efa6
+utc_time_created: '2026-03-17 12:38:32.031947'
