@@ -43,7 +43,7 @@ jobs:
         with:
           name: model-info
           path: model_info.txt
-      - name: Handle Training Failure
+      - name: Handle Errors
         if: failure()
         uses: actions/upload-artifact@v4
         with:
