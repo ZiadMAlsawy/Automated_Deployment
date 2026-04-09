@@ -17,7 +17,7 @@ jobs:
     needs: linter
     runs-on: ubuntu-latest
     if: >
-      github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[run-train]')
+      github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'run-train')
     steps:
       - name: Checkout repository 
         uses: actions/checkout@v3                
