@@ -1,14 +1,16 @@
 name: CI/CD Pipeline
 
-on:
-    push:
-        branches: main
-    pull_request:
-        branches: main 
+on: [push]
 
 jobs:
-  validate:
+  linter:
     runs-on: ubuntu-latest
+    
+  train:
+    needs: linter
+    runs-on: ubuntu-latest
+    if: >
+      github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[run-train]')
     steps:
       - name: Checkout repository 
         uses: actions/checkout@v3                
@@ -34,9 +36,21 @@ jobs:
         with:
           name: model-info
           path: model_info.txt
+      - name: Handle Training Failure
+        if: failure()
+        run: echo "Train failed."
+      - name: Upload Error Logs
+        uses: actions/upload-artifact@v4
+        with:
+            name: error-report
+            path: error_report.txt
+      - name: Cleanup
+        if: always()
+        run: echo "Cleaning up temporary cloud volumes..."
+    
   deploy:
     runs-on: ubuntu-latest
-    needs: validate
+    needs: train
     steps:
       - name: Checkout repository 
         uses: actions/checkout@v3                
